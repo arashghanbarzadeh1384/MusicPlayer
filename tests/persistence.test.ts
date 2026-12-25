@@ -52,7 +52,7 @@ describe("player state persistence", () => {
     const loaded = loadPlayerState();
     expect(loaded.volume).toBe(1);
     expect(loaded.playbackRate).toBe(2);
-    expect(loaded.repeat).toBe("off");
+    expect(loaded.repeat).toBe("all");
     expect(loaded.queue).toEqual(["a", "b"]);
     expect(loaded.queueIndex).toBe(1);
 

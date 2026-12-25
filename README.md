@@ -75,6 +75,7 @@ UI is in English and LTR.
 - Single persistent audio engine that survives route changes
 - Play, pause, previous, next, seek, volume, mute
 - Shuffle, repeat one, repeat all
+- Queue loops back to the first track by default, with a Loop queue toggle on the Queue page
 - Queue management: add to queue, play next, remove, clear
 - Resume last session, playback position, volume, and rate
 - Play counts and listening history

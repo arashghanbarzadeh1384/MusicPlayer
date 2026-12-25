@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ListMusic, Play, Trash2 } from "lucide-react";
+import { ListMusic, Play, Repeat, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
@@ -18,6 +18,8 @@ export function QueueView() {
   const hydrated = useLibraryStore((state) => state.hydrated);
   const queue = usePlayerStore((state) => state.queue);
   const queueIndex = usePlayerStore((state) => state.queueIndex);
+  const repeat = usePlayerStore((state) => state.repeat);
+  const setRepeat = usePlayerStore((state) => state.setRepeat);
   const clearQueue = usePlayerStore((state) => state.clearQueue);
   const toast = useUIStore((state) => state.toast);
   const queueTracks = getTracksByIds(tracks, queue);
@@ -39,6 +41,20 @@ export function QueueView() {
         }
         actions={
           <>
+            {queue.length > 0 ? (
+              <Button
+                variant={repeat === "all" ? "primary" : "secondary"}
+                onClick={() => setRepeat(repeat === "all" ? "off" : "all")}
+                title={
+                  repeat === "all"
+                    ? "Queue loops back to the first track"
+                    : "Enable queue loop"
+                }
+              >
+                <Repeat size={15} />
+                {repeat === "all" ? "Loop queue: On" : "Loop queue: Off"}
+              </Button>
+            ) : null}
             <Link href="/now-playing">
               <Button variant="secondary">
                 <Play size={15} fill="currentColor" />

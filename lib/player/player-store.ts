@@ -48,6 +48,7 @@ interface PlayerState {
   toggleMute: () => void;
   toggleShuffle: () => void;
   cycleRepeat: () => void;
+  setRepeat: (mode: RepeatMode) => void;
   addToQueue: (trackIds: string[]) => void;
   playNext: (trackIds: string[]) => void;
   removeFromQueue: (index: number) => Promise<void>;
@@ -118,7 +119,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
   queue: [],
   queueIndex: -1,
   shuffle: false,
-  repeat: "off",
+  repeat: "all",
   volume: 0.82,
   muted: false,
   isPlaying: false,
@@ -369,6 +370,10 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     const next: RepeatMode =
       current === "off" ? "all" : current === "all" ? "one" : "off";
     set({ repeat: next });
+  },
+
+  setRepeat: (mode) => {
+    set({ repeat: mode });
   },
 
   addToQueue: (trackIds) => {

@@ -20,7 +20,7 @@ export const defaultPlayerState: PersistedPlayerState = {
   queue: [],
   queueIndex: -1,
   shuffle: false,
-  repeat: "off",
+  repeat: "all",
   volume: 0.82,
   muted: false,
   currentTime: 0,
@@ -56,7 +56,7 @@ export function loadPlayerState(): PersistedPlayerState {
       queue,
       queueIndex,
       shuffle: Boolean(value.shuffle),
-      repeat: isRepeatMode(value.repeat) ? value.repeat : "off",
+      repeat: isRepeatMode(value.repeat) ? value.repeat : defaultPlayerState.repeat,
       volume:
         typeof value.volume === "number"
           ? Math.max(0, Math.min(1, value.volume))
